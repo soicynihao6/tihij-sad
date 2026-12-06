@@ -1,0 +1,5 @@
+# Не кешировать файлы сайта: браузер каждый раз проверяет, нет ли новой версии
+# (работает на Apache-хостингах; если файлы не изменились, браузер быстро берёт их из кеша)
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache, must-revalidate"
+</IfModule>

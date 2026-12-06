@@ -530,7 +530,11 @@ setInterval(save,5000);setInterval(function(){applyTod();checkAch();updGift()},6
 document.addEventListener("visibilitychange",function(){if(document.hidden)save()});
 window.addEventListener("pagehide",save);
 })();
-if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+if("serviceWorker" in navigator){
+var hadSW=!!navigator.serviceWorker.controller,reloaded=false;
+navigator.serviceWorker.addEventListener("controllerchange",function(){if(!hadSW||reloaded)return;reloaded=true;location.reload()});
+window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){r.update()}).catch(function(){})});
+}
 </script>
 </body>
 </html>
