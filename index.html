@@ -8,8 +8,13 @@
 <meta property="og:title" content="Тихий сад">
 <meta property="og:description" content="Спокойная игра-кликер с погодой, сезонами и гостями.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://soicynihao6.github.io/tihij-sad/">
+<meta property="og:image" content="https://soicynihao6.github.io/tihij-sad/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="ru_RU">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soicynihao6.github.io/tihij-sad/og.png">
 <meta name="theme-color" content="#3f7d56">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -41,7 +46,7 @@ body[data-tod="dawn"]{--wsky:linear-gradient(#ffd2b0,#fbe9e2)}
 body[data-tod="dusk"]{--wsky:linear-gradient(#f2a98c,#b79ad8)}
 body[data-tod="night"]{--wsky:linear-gradient(#0e1b33,#1c2b49);--wood:#6b5240;--gr:#1f3b34;--shw:0 12px 30px #00000066}
 /* Сцена без рамки: на всю ширину экрана, растёт вместе с деревом */
-.field{--pw:min(94vw,calc(380px + var(--s,0)*38px));position:relative;width:100vw;margin:10px 0 0 calc(50% - 50vw);height:calc(var(--pw)*.88 + 96px)}
+.field{--pw:min(94vw,calc(380px + var(--s,0)*28px));position:relative;width:100vw;margin:10px 0 0 calc(50% - 50vw);height:calc(var(--pw)*.88 + 96px)}
 .bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(to top,var(--gr) 0,var(--gr) 74px,#0000 74px),var(--wsky);-webkit-mask-image:linear-gradient(#0000,#000 90px,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(#0000,#000 90px,#000 calc(100% - 34px),#0000)}
 .bg::before,.bg::after{content:"";position:absolute;background:var(--gr);border-radius:50%;filter:brightness(.92)}
 .bg::before{left:-18%;width:70%;height:120px;bottom:52px;opacity:.75}
@@ -196,6 +201,33 @@ body[data-bloom="1"] .pt{opacity:1}
 .trk span{position:absolute;font-size:.8rem;line-height:1;opacity:.55;filter:grayscale(1)}
 .fl.gold{color:#d49a12;font-size:1.3rem;text-shadow:0 0 8px #ffe08a}
 @media(prefers-reduced-motion:reduce){.pt{display:none}.cl{animation:none;left:var(--cx)}.dw i,.stars i,.dc svg,body.gust .sway,body.gust .dc svg,.fdr.bd .fb{animation:none}.lf{display:none}}
+
+body[data-tod="dusk"] #plant svg{filter:brightness(.93)}
+body[data-tod="night"] #plant svg{filter:brightness(.8)}
+#plant.hue{animation:hr 16s linear infinite}
+@keyframes hr{to{filter:hue-rotate(360deg)}}
+.col.fg{z-index:3}
+.gd{position:absolute;inset:0;pointer-events:none}
+.gi{position:absolute;display:block;height:auto}
+body[data-season="winter"] .gd:not(.gh) .fw{opacity:.28;filter:grayscale(.7)}
+.mu{animation:fi 3s ease-out}
+@keyframes fi{from{opacity:0;transform:scale(.3)}}
+.hv span.bz{position:absolute;left:9px;top:-2px;font-size:12px;line-height:1;animation:bzz 2.6s ease-in-out var(--a,0s) infinite}
+@keyframes bzz{0%,100%{transform:translate(0,0)}25%{transform:translate(16px,-12px)}50%{transform:translate(-10px,-22px)}75%{transform:translate(-18px,-6px)}}
+.mts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.mt{position:absolute;width:2px;height:80px;background:linear-gradient(#fff0,#fff);opacity:0;transform:rotate(40deg);animation:ms 1.3s ease-in var(--dl,0s) 1 forwards}
+@keyframes ms{0%{opacity:0;transform:translate(0,0) rotate(40deg)}12%{opacity:1}100%{opacity:0;transform:translate(-300px,360px) rotate(40deg)}}
+.pr{margin-top:30px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(6px);border-radius:22px;padding:18px 16px}
+.pr h2{font-size:1.3rem;margin:0 0 6px}
+.pr p{color:var(--mut);margin:0 0 14px;font-size:.95rem;line-height:1.5}
+.prb{display:block;margin:0 auto;text-align:center;width:min(380px,100%);font-weight:800}
+.set{margin-top:34px}.set h2{font-size:1.3rem;margin:0 0 10px}
+.sl{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;max-width:420px;margin:8px auto;text-align:left;color:var(--mut)}
+.sl input{width:100%;accent-color:var(--acc)}
+.ck{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:12px;color:var(--mut)}
+.ck input{accent-color:var(--acc);width:18px;height:18px}
+.reset[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#plant.hue{animation:none}.hv span.bz{animation:none}.mt{display:none}.mu{animation:none}}
 </style>
 </head>
 <body>
@@ -212,6 +244,7 @@ body[data-bloom="1"] .pt{opacity:1}
 <div class="nm"><h1 id="gn">Тихий сад</h1><button class="ed" id="ge" type="button" aria-label="Назвать сад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><input class="gni" id="gni" maxlength="24" hidden aria-label="Название сада"></div>
 <p class="stage" id="sn">Семечко</p>
 <p class="stage" id="wl" style="font-size:.92rem"></p>
+<p class="stage" id="bn" style="font-size:.88rem"></p>
 <div class="stats"><div><b id="dr">0</b><span>капель</span></div><div><b id="rt">0</b><span>в секунду</span></div><div><b id="pc">1</b><span>за касание</span></div></div>
 <div class="grow" aria-hidden="true"><i id="gb"></i></div>
 <p class="next" id="nx"></p>
@@ -222,6 +255,7 @@ body[data-bloom="1"] .pt{opacity:1}
 <div class="orbit sun" id="ob"></div>
 <div class="cls" id="cls"></div>
 <div class="dw" id="dw"></div>
+<div class="mts" id="mts"></div>
 </div>
 <div class="col" aria-hidden="true">
 <div class="sc" aria-hidden="true"><svg class="hs" viewBox="0 0 70 62"><g class="hb"><rect x="8" y="26" width="54" height="34" fill="#dcc7a6"/><path d="M2 28 35 4l33 24z" fill="#b5654a"/><rect x="50" y="8" width="7" height="14" fill="#9a8f84"/><rect x="30" y="40" width="12" height="20" rx="1" fill="#8a6a4f"/></g><rect class="wn" x="14" y="34" width="11" height="11" rx="1.5"/><rect class="wn" x="46" y="34" width="11" height="11" rx="1.5"/></svg><svg class="lamp" viewBox="0 0 24 60"><circle class="lg" cx="12" cy="11" r="14"/><rect x="11" y="16" width="2" height="44" fill="#5b4a3a"/><rect class="lp" x="6" y="4" width="12" height="14" rx="3"/></svg><div class="fdr" id="fdr"><svg viewBox="0 0 40 60"><rect x="19" y="20" width="3" height="40" fill="#6b5240"/><path d="M4 20 20 8l16 12z" fill="#b5654a"/><rect x="8" y="20" width="24" height="12" fill="#c9a577"/><rect x="12" y="32" width="16" height="3" fill="#8a6a4f"/></svg><span class="fb">🐦</span></div></div>
@@ -230,30 +264,40 @@ body[data-bloom="1"] .pt{opacity:1}
 </div>
 <div class="pt" id="pt" aria-hidden="true"></div>
 <button id="plant" type="button" aria-label="Полить растение"></button>
+<div class="col fg" aria-hidden="true"><div class="gd" id="gd"></div></div>
 </div>
 <p class="hint">Нажимайте на растение, чтобы полить его</p>
 <div class="kinds" id="kn" role="group" aria-label="Вид растения"></div>
 
 <p class="msg" id="msg" aria-live="polite"></p>
 <div class="ups" id="ups"></div>
+<section class="pr" aria-labelledby="prh"><h2 id="prh">Перерождение</h2><p id="prt"></p><button class="up prb" id="prb" type="button"></button></section>
 <section class="ach" aria-labelledby="ah"><h2 id="ah">Достижения</h2><p class="c" id="ac"></p><div class="ag" id="ag"></div></section>
-<div class="tl2"><button class="reset" id="ex" type="button">Скопировать сохранение</button><button class="reset" id="im" type="button">Загрузить сохранение</button><button class="reset" id="rs" type="button">Начать заново</button></div>
+<section class="set" aria-labelledby="sth"><h2 id="sth">Настройки</h2><label class="sl"><span>Музыка</span><input type="range" id="vm" min="0" max="100"></label><label class="sl"><span>Звуки природы</span><input type="range" id="vn" min="0" max="100"></label><label class="ck" id="vbw"><input type="checkbox" id="vb"> Вибрация при касании</label></section>
+<div class="tl2"><button class="reset" id="ex" type="button">Скопировать сохранение</button><button class="reset" id="im" type="button">Загрузить сохранение</button><button class="reset" id="un" type="button" hidden>Вернуть прошлый сад</button><button class="reset" id="rs" type="button">Начать заново</button></div>
 <p class="foot">Спешить некуда. Сад растёт, пока вкладка открыта, а когда вы вернётесь, он вспомнит о вас и немного подрастёт сам.</p>
 </main>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
+var SET={m:1,n:1,v:1};try{var _q=JSON.parse(localStorage.getItem("quietgarden_set"));if(_q){if(typeof _q.m==="number")SET.m=_q.m;if(typeof _q.n==="number")SET.n=_q.n;if(_q.v===0)SET.v=0}}catch(e){}
+function saveSet(){try{localStorage.setItem("quietgarden_set",JSON.stringify(SET))}catch(e){}}
+function vib(p){if(SET.v&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+function plu(n,a,b,c){var m=n%100,k=n%10;return k===1&&m!==11?a:(k>=2&&k<=4&&(m<10||m>=20))?b:c}
 var UP=[
  {i:"💧",n:"Лейка",d:"+1 капля за каждое касание",b:15,g:1.35},
  {i:"🌧️",n:"Дождик",d:"+1 капля в секунду",b:25,g:1.3},
  {i:"🏞️",n:"Ручей",d:"+6 капель в секунду",b:350,g:1.3},
  {i:"✨",n:"Светлячки",d:"+30 капель в секунду",b:3000,g:1.3},
- {i:"🌙",n:"Луна",d:"+150 капель в секунду",b:25000,g:1.3}
+ {i:"🌙",n:"Луна",d:"+150 капель в секунду",b:25000,g:1.3},
+ {i:"🏠",n:"Скворечник",d:"+14 капель в секунду, птицы заглядывают чаще",b:1200,g:1.3},
+ {i:"🏡",n:"Теплица",d:"+75 капель в секунду, цветы цветут даже зимой",b:9000,g:1.3},
+ {i:"🍯",n:"Пасека",d:"+700 капель в секунду, над садом кружат пчёлы",b:90000,g:1.3}
 ];
-var PER=[0,1,6,30,150];
-var ST=[{n:"Семечко",t:0,m:"Сад только начинается."},{n:"Росток",t:25,m:"Появился первый росток."},{n:"Кустик",t:120,m:"Кустик тянется к свету."},{n:"Деревце",t:500,m:"Это уже настоящее деревце."},{n:"Цветущее дерево",t:2000,m:"На ветках раскрылись цветы."},{n:"Волшебный сад",t:8000,m:"Сад засиял. Можно просто посидеть рядом."}];
-var S={d:0,t:0,o:[0,0,0,0,0],k:0,a:[],g:{},gd:"",gs:0,w:0,n:"",ev:{},tm:0,ts:Date.now()};
-function norm(x){if(!x||typeof x!=="object"||!Array.isArray(x.o)||x.o.length!==5)return null;if(typeof x.d!=="number"||typeof x.t!=="number")return null;if(typeof x.k!=="number"||!KIND[x.k])x.k=0;if(!Array.isArray(x.a))x.a=[];if(!x.g||typeof x.g!=="object")x.g={};if(typeof x.tm!=="number")x.tm=0;if(typeof x.gs!=="number")x.gs=0;if(typeof x.gd!=="string")x.gd="";if(typeof x.w!=="number")x.w=0;if(typeof x.n!=="string")x.n="";if(!x.ev||typeof x.ev!=="object")x.ev={};if(typeof x.ts!=="number")x.ts=Date.now();x.o=x.o.map(function(v){return typeof v==="number"&&v>=0?Math.floor(v):0});return x}
+var PER=[0,1,6,30,150,14,75,700];
+var ST=[{n:"Семечко",t:0,m:"Сад только начинается."},{n:"Росток",t:25,m:"Появился первый росток."},{n:"Кустик",t:120,m:"Кустик тянется к свету."},{n:"Деревце",t:500,m:"Это уже настоящее деревце."},{n:"Цветущее дерево",t:2000,m:"На ветках раскрылись цветы."},{n:"Волшебный сад",t:8000,m:"Сад засиял. Можно просто посидеть рядом."},{n:"Древо жизни",t:40000,m:"Дерево стало огромным и тихим."},{n:"Звёздное древо",t:200000,m:"В ветвях запутались звёзды."}];
+var S={d:0,t:0,o:UP.map(function(){return 0}),k:0,a:[],g:{},gd:"",gs:0,w:0,n:"",ev:{},tm:0,ts:Date.now(),sd:0,rc:0,ku:[0]};
+function norm(x){if(!x||typeof x!=="object"||!Array.isArray(x.o)||x.o.length<5||x.o.length>UP.length)return null;if(typeof x.d!=="number"||typeof x.t!=="number")return null;if(typeof x.k!=="number"||!KIND[x.k])x.k=0;if(!Array.isArray(x.a))x.a=[];if(!x.g||typeof x.g!=="object")x.g={};if(typeof x.tm!=="number")x.tm=0;if(typeof x.gs!=="number")x.gs=0;if(typeof x.gd!=="string")x.gd="";if(typeof x.w!=="number")x.w=0;if(typeof x.n!=="string")x.n="";if(!x.ev||typeof x.ev!=="object")x.ev={};if(typeof x.ts!=="number")x.ts=Date.now();x.o=x.o.map(function(v){return typeof v==="number"&&v>=0?Math.floor(v):0});while(x.o.length<UP.length)x.o.push(0);if(typeof x.sd!=="number"||x.sd<0)x.sd=0;if(typeof x.rc!=="number"||x.rc<0)x.rc=0;if(!Array.isArray(x.ku))x.ku=[0];return x}
 function load(){try{var r=localStorage.getItem("quietgarden");if(r){var x=norm(JSON.parse(r));if(x)S=x}}catch(e){}}
 function save(){S.ts=Date.now();try{localStorage.setItem("quietgarden",JSON.stringify(S))}catch(e){}}
 function fmt(n){n=Math.floor(n);if(n<1e4)return n.toLocaleString("ru-RU");if(n<1e6)return (n/1e3).toFixed(1).replace(".",",")+" тыс.";if(n<1e9)return (n/1e6).toFixed(1).replace(".",",")+" млн";return (n/1e9).toFixed(1).replace(".",",")+" млрд"}
@@ -261,57 +305,98 @@ function cost(i){return Math.ceil(UP[i].b*Math.pow(UP[i].g,S.o[i]))}
 var CL=[];
 function clickRate(){var n=Date.now(),s=0;CL=CL.filter(function(c){return n-c[0]<5000});CL.forEach(function(c){s+=c[1]});return s/5}
 function fmtR(x){return x<10?(Math.round(x*10)/10).toLocaleString("ru-RU"):fmt(x)}
-function rate(){var r=0;for(var i=1;i<5;i++)r+=PER[i]*S.o[i];return r*rainMul()}
+function mult(){return 1+.1*S.sd}
+function tap(){return Math.max(1,Math.round((1+S.o[0])*mult()))}
+function rate(){var r=0;for(var i=1;i<PER.length;i++)r+=PER[i]*S.o[i];return r*rainMul()*mult()}
 function stage(){var s=0;for(var i=0;i<ST.length;i++)if(S.t>=ST[i].t)s=i;return s}
-var KIND=[{n:"Яблоня",t:0,v:{}},{n:"Сакура",t:500,v:{"--leaf":"#f0aec4","--leaf2":"#e08cab","--bloom":"#ffffff","--trunk":"#7a5a4a"}},{n:"Осень",t:2000,v:{"--leaf":"#e6b04a","--leaf2":"#d4853a","--bloom":"#c4503a","--trunk":"#7a5a40"}},{n:"Лунное дерево",t:8000,v:{"--leaf":"#8fa6e8","--leaf2":"#6c7fd0","--bloom":"#fff3b0","--trunk":"#8d86b8"}}];
-function applyKind(){var p=$("fd"),v=KIND[S.k].v;["--leaf","--leaf2","--bloom","--trunk"].forEach(function(k){if(v[k])p.style.setProperty(k,v[k]);else p.style.removeProperty(k)})}
+var KIND=[{n:"Яблоня",t:0,se:1,v:{}},{n:"Сакура",t:500,v:{"--leaf":"#f0aec4","--leaf2":"#e08cab","--bloom":"#ffffff","--trunk":"#7a5a4a"}},{n:"Осень",t:2000,v:{"--leaf":"#e6b04a","--leaf2":"#d4853a","--bloom":"#c4503a","--trunk":"#7a5a40"}},{n:"Лунное дерево",t:8000,v:{"--leaf":"#8fa6e8","--leaf2":"#6c7fd0","--bloom":"#fff3b0","--trunk":"#8d86b8"}},{n:"Золотая ива",t:0,r:1,v:{"--leaf":"#e8d27a","--leaf2":"#c9aa4a","--bloom":"#fff6c9","--trunk":"#7a6040"}},{n:"Морозное дерево",t:0,r:2,v:{"--leaf":"#9ad7e6","--leaf2":"#6fb6cf","--bloom":"#ffffff","--trunk":"#6d7f95"}},{n:"Радужное дерево",t:0,r:3,fx:1,v:{"--leaf":"#ef8fb4","--leaf2":"#d96aa0","--bloom":"#fff3b0","--trunk":"#8d6a9a"}}];
+function seasonVars(){var se=season();return se==="spring"?{"--leaf":"#8cc98a","--leaf2":"#6fb77a","--bloom":"#f7c6d3","--trunk":"#7d6048"}:se==="summer"?{"--leaf":"#5da872","--leaf2":"#3f8a58","--bloom":"#f2a6b8"}:se==="autumn"?{"--leaf":"#e0a24a","--leaf2":"#c9742f","--bloom":"#c4503a","--trunk":"#7a5a40"}:{"--leaf":"#9bb8a2","--leaf2":"#7fa08a","--bloom":"#ffffff","--trunk":"#6f5a4a"}}
+function applyKind(){var p=$("fd"),kd=KIND[S.k],v=kd.se?seasonVars():kd.v;["--leaf","--leaf2","--bloom","--trunk"].forEach(function(k){if(v[k])p.style.setProperty(k,v[k]);else p.style.removeProperty(k)});$("plant").classList.toggle("hue",!!kd.fx)}
 function kinds(){$("kn").innerHTML=KIND.map(function(k,i){return '<button type="button" class="kd" data-k="'+i+'"></button>'}).join("")}
-function updKinds(){var b=$("kn").children;for(var i=0;i<KIND.length;i++){var ok=S.t>=KIND[i].t;b[i].disabled=!ok;b[i].textContent=ok?KIND[i].n:KIND[i].n+" ("+fmt(KIND[i].t)+")";b[i].setAttribute("aria-pressed",S.k===i)}}
+function updKinds(){var b=$("kn").children;for(var i=0;i<KIND.length;i++){var k=KIND[i];if(S.ku.indexOf(i)<0&&S.t>=k.t&&S.rc>=(k.r||0))S.ku.push(i);var ok=S.ku.indexOf(i)>-1;b[i].disabled=!ok;b[i].textContent=ok?k.n:k.n+" ("+(k.r?"перерождение "+k.r:fmt(k.t))+")";b[i].setAttribute("aria-pressed",S.k===i)}}
 $("kn").onclick=function(e){var b=e.target.closest(".kd");if(!b||b.disabled)return;S.k=+b.dataset.k;leafSnd();applyKind();updKinds();checkAch();save()};
 
 function leaf(x,y,a,c){return '<ellipse cx="'+x+'" cy="'+y+'" rx="17" ry="7" fill="var(--'+c+')" transform="rotate('+a+' '+x+' '+y+')"/>'}
-function plant(s){
-  var h=[0,38,80,118,148,168][s],g='<ellipse cx="150" cy="257" rx="86" ry="15" fill="#000" opacity=".12"/><ellipse cx="150" cy="256" rx="78" ry="16" fill="var(--soil)"/>';
+var HH=[0,38,80,118,148,168,176,182],WW=[0,4,7,12,15,17,19,20],RR=[0,0,0,40,54,66,72,78],BL=[0,0,0,0,6,9,12,14],LV=[0,2,4,3,0,0,0,0],
+PP=[[-30,-34],[26,-50],[0,-8],[-44,-10],[40,-18],[-12,-62],[14,-30],[52,-4],[-56,-34],[-70,-20],[66,-36],[-20,-80],[30,-70],[0,-48]];
+function lp(a,s,p){return a[s]+(a[Math.min(s+1,a.length-1)]-a[s])*p}
+function f1(n){return n.toFixed(1)}
+function star4(x,y,r,d){return '<path d="M'+x+' '+(y-r)+'L'+f1(x+r*.28)+' '+f1(y-r*.28)+'L'+(x+r)+' '+y+'L'+f1(x+r*.28)+' '+f1(y+r*.28)+'L'+x+' '+(y+r)+'L'+f1(x-r*.28)+' '+f1(y+r*.28)+'L'+(x-r)+' '+y+'L'+f1(x-r*.28)+' '+f1(y-r*.28)+'Z" fill="var(--halo)" style="animation:tw 3s ease-in-out infinite;animation-delay:-'+d+'s"/>'}
+function plant(s,p){
+  var SE=season(),seas=KIND[S.k].se===1,h=lp(HH,s,p),w=lp(WW,s,p),r=lp(RR,s,p),
+  g='<ellipse cx="150" cy="257" rx="86" ry="15" fill="#000" opacity=".12"/><ellipse cx="150" cy="256" rx="78" ry="16" fill="var(--soil)"/>';
   g+='<g stroke="var(--leaf2)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M88 258q3-13 8-2M96 260q6-16 12-2M200 260q5-14 10-1M210 258q6-12 10 0"/></g>';
-  if(s===5)g='<defs><radialGradient id="hgl"><stop offset="0" style="stop-color:var(--halo);stop-opacity:.5"/><stop offset=".6" style="stop-color:var(--halo);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--halo);stop-opacity:0"/></radialGradient></defs><circle cx="150" cy="125" r="150" fill="url(#hgl)"/>'+g;
+  if(s>=5)g='<defs><radialGradient id="hgl"><stop offset="0" style="stop-color:var(--halo);stop-opacity:'+(s>=6?.6:.5)+'"/><stop offset=".6" style="stop-color:var(--halo);stop-opacity:.16"/><stop offset="1" style="stop-color:var(--halo);stop-opacity:0"/></radialGradient></defs><circle cx="150" cy="125" r="'+(s===5?150:s===6?165:180)+'" fill="url(#hgl)"/>'+g;
   if(s===0)return '<svg viewBox="0 0 300 300" aria-hidden="true">'+g+'<ellipse cx="150" cy="247" rx="9" ry="6" fill="var(--trunk)"/></svg>';
-  var top=252-h,w=[0,4,7,12,15,17][s],o='<g class="sway">';
-  if(s>=3)o+='<path d="M'+(150-w*1.6)+' 257Q'+(150-w*.5)+' 246 '+(150-w*.5)+' 236L'+(150+w*.5)+' 236Q'+(150+w*.5)+' 246 '+(150+w*1.6)+' 257Z" fill="var(--trunk)"/>';
-  o+='<path d="M150 254 Q 146 '+(254-h/2)+' 150 '+top+'" stroke="var(--trunk)" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>';
-  if(s>=3){var by=top+h*.5;o+='<path d="M149 '+by+'q-24 -4 -42 -'+(h*.2)+'M151 '+(by+h*.1)+'q24 -6 40 -'+(h*.2)+'" stroke="var(--trunk)" stroke-width="'+(w*.4)+'" fill="none" stroke-linecap="round"/>'}
-  var n=[0,2,4,0,0,0][s];
+  var top=252-h,o='<g class="sway" style="animation-delay:-'+((performance.now()/1000)%7).toFixed(2)+'s">';
+  if(w>=8)o+='<path d="M'+f1(150-w*1.6)+' 257Q'+f1(150-w*.5)+' 246 '+f1(150-w*.5)+' 236L'+f1(150+w*.5)+' 236Q'+f1(150+w*.5)+' 246 '+f1(150+w*1.6)+' 257Z" fill="var(--trunk)"/>';
+  o+='<path d="M150 254 Q 146 '+f1(254-h/2)+' 150 '+f1(top)+'" stroke="var(--trunk)" stroke-width="'+f1(w)+'" fill="none" stroke-linecap="round"/>';
+  var bf=Math.min(1,Math.max(0,(h-90)/40));
+  if(bf>.05){var by=top+h*.5;o+='<path d="M149 '+f1(by)+'q'+f1(-24*bf)+' -4 '+f1(-42*bf)+' '+f1(-h*.2*bf)+'M151 '+f1(by+h*.1)+'q'+f1(24*bf)+' -6 '+f1(40*bf)+' '+f1(-h*.2*bf)+'" stroke="var(--trunk)" stroke-width="'+f1(Math.max(2,w*.4))+'" fill="none" stroke-linecap="round"/>'}
+  var n=Math.floor(lp(LV,s,p)+.001);
   for(var i=0;i<n;i++){var y=250-(h*(i+1))/(n+1),L=i%2===0;o+=leaf(L?136:164,y,L?-28:28,i%3?"leaf":"leaf2")}
-  if(s>=3){var r=[0,0,0,40,54,66][s];o+='<circle cx="150" cy="'+(top-r*.35)+'" r="'+r+'" fill="var(--leaf)"/><circle cx="'+(150-r*.5)+'" cy="'+(top-r*.05)+'" r="'+r*.65+'" fill="var(--leaf2)"/><circle cx="'+(150+r*.55)+'" cy="'+(top-r*.1)+'" r="'+r*.6+'" fill="var(--leaf)"/>';
-   o+='<circle cx="'+(150-r*.15)+'" cy="'+(top-r*.78)+'" r="'+r*.5+'" fill="var(--leaf2)"/>'}
-  if(s>=4){var P=[[-30,-34],[26,-50],[0,-8],[-44,-10],[40,-18],[-12,-62],[14,-30],[52,-4],[-56,-34]],k=s===4?6:9;for(var j=0;j<k;j++)o+='<circle cx="'+(150+P[j][0])+'" cy="'+(top+P[j][1])+'" r="6" fill="var(--bloom)"/><circle cx="'+(150+P[j][0])+'" cy="'+(top+P[j][1])+'" r="2.2" fill="var(--halo)"/>'}
-  if(s===2)o+='<circle cx="150" cy="'+(top-4)+'" r="14" fill="var(--leaf)"/>';
+  if(r>=8){var cy1=top-r*.35;
+   o+='<circle cx="150" cy="'+f1(cy1)+'" r="'+f1(r)+'" fill="var(--leaf)"/><circle cx="'+f1(150-r*.5)+'" cy="'+f1(top-r*.05)+'" r="'+f1(r*.65)+'" fill="var(--leaf2)"/><circle cx="'+f1(150+r*.55)+'" cy="'+f1(top-r*.1)+'" r="'+f1(r*.6)+'" fill="var(--leaf)"/>';
+   o+='<circle cx="'+f1(150-r*.15)+'" cy="'+f1(top-r*.78)+'" r="'+f1(r*.5)+'" fill="var(--leaf2)"/>';
+   if(seas&&SE==="winter")o+='<g fill="#fff" opacity=".92"><ellipse cx="150" cy="'+f1(cy1-r*.66)+'" rx="'+f1(r*.62)+'" ry="'+f1(r*.26)+'"/><ellipse cx="'+f1(150-r*.5)+'" cy="'+f1(top-r*.05-r*.45)+'" rx="'+f1(r*.4)+'" ry="'+f1(r*.15)+'"/><ellipse cx="'+f1(150+r*.55)+'" cy="'+f1(top-r*.1-r*.42)+'" rx="'+f1(r*.36)+'" ry="'+f1(r*.14)+'"/></g>'}
+  var k=Math.floor(lp(BL,s,p));if(seas&&SE==="winter")k=0;
+  for(var j=0;j<k;j++){var gold=s>=6&&j%3===0;o+='<circle cx="'+(150+PP[j][0])+'" cy="'+f1(top+PP[j][1])+'" r="'+(gold?5:6)+'" fill="var('+(gold?"--halo":"--bloom")+')"/><circle cx="'+(150+PP[j][0])+'" cy="'+f1(top+PP[j][1])+'" r="2.2" fill="var(--halo)"/>'}
+  if(s>=7)[[-92,-4],[96,-24],[-58,-66],[66,-70],[0,-84]].forEach(function(q,m){o+=star4(150+q[0],f1(top+q[1])*1,7+m%2*2,m*.7)});
+  if(s===2&&r<14)o+='<circle cx="150" cy="'+f1(top-4)+'" r="14" fill="var(--leaf)"/>';
   if(s===1)o+=leaf(138,top+4,-35,"leaf")+leaf(162,top+4,35,"leaf");
   return '<svg viewBox="0 0 300 300" aria-hidden="true">'+g+o+'</g></svg>';
 }
 
+var mushUntil=0,gSig="";
+function rr(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function flowerCount(){return Math.min(16,Math.floor(Math.sqrt(S.t/12)))}
+function fSvg(i,sd){var c=["#f2a6b8","#ffd36b","#ffffff","#b79af5","#f58f6b"][i%5],L=3+rr(i+1)*92,B=4+rr(i+2)*26,W=16+rr(i+3)*10,
+ head=sd?'<path d="M10 8Q3 10 5.5 17Q10 15 10 10ZM10 8Q17 10 14.5 17Q10 15 10 10Z" fill="#fff" stroke="#cfd9d2" stroke-width=".6"/>':'<g fill="'+c+'"><circle cx="10" cy="4.6" r="3.4"/><circle cx="14.4" cy="8" r="3.4"/><circle cx="12.8" cy="13" r="3.4"/><circle cx="7.2" cy="13" r="3.4"/><circle cx="5.6" cy="8" r="3.4"/></g><circle cx="10" cy="9.4" r="2.6" fill="#f6d24a"/>';
+ return '<svg class="gi fw" viewBox="0 0 20 30" style="left:'+L.toFixed(1)+'%;bottom:'+B.toFixed(0)+'px;width:'+W.toFixed(0)+'px"><path d="M10 30V12" stroke="#5f9f6f" stroke-width="2" fill="none"/><ellipse cx="6" cy="23" rx="4.4" ry="2" fill="#6fae7f" transform="rotate(-30 6 23)"/>'+head+'</svg>'}
+var BU=[[9,50,64],[88,48,60],[19,54,52],[78,52,54],[3,56,46],[95,54,44]],SQ=[[36,16,30],[63,12,26],[56,22,22]],MU=[[41,12],[45,18],[57,10],[61,20],[50,6]];
+function drawGarden(){
+ var se=season(),fc=flowerCount(),bc=(S.t>=120?2:0)+(S.t>=2000?2:0)+(S.t>=8000?2:0),sc=S.t>=3000?3:S.t>=500?2:0,mush=Date.now()<mushUntil&&se!=="winter",
+ sig=[fc,bc,sc,mush?1:0,S.o[5]>0?1:0,S.o[6]>0?1:0,S.o[7]>0?1:0,se].join();
+ if(sig===gSig)return;gSig=sig;
+ var h="",i,b;
+ for(i=0;i<bc;i++){b=BU[i];h+='<svg class="gi" viewBox="0 0 60 36" style="left:'+b[0]+'%;bottom:'+b[1]+'px;width:'+b[2]+'px"><ellipse cx="30" cy="26" rx="28" ry="10" fill="var(--leaf2)"/><circle cx="18" cy="20" r="12" fill="var(--leaf)"/><circle cx="34" cy="16" r="14" fill="var(--leaf2)"/><circle cx="46" cy="22" r="10" fill="var(--leaf)"/></svg>'}
+ for(i=0;i<sc;i++){b=SQ[i];h+='<svg class="gi" viewBox="0 0 30 20" style="left:'+b[0]+'%;bottom:'+b[1]+'px;width:'+b[2]+'px"><path d="M2 20Q3 6 15 4Q27 6 28 20Z" fill="#9aa3a0"/><path d="M8 18Q10 10 16 9" stroke="#fff" stroke-opacity=".35" fill="none"/></svg>'}
+ if(S.o[6]>0)h+='<svg class="gi" viewBox="0 0 70 50" style="left:21%;bottom:26px;width:78px"><path d="M4 49V22L35 5l31 17v27Z" fill="#cfeaf2" fill-opacity=".5" stroke="#8aa9b5" stroke-width="2" stroke-linejoin="round"/><path d="M35 5v44M4 22h62M19 13.5V49M51 13.5V49" stroke="#8aa9b5" stroke-width="1" fill="none"/><g fill="#6fae7f"><ellipse cx="14" cy="42" rx="5" ry="3"/><ellipse cx="26" cy="43" rx="5" ry="3"/><ellipse cx="46" cy="43" rx="5" ry="3"/><ellipse cx="58" cy="42" rx="5" ry="3"/></g><g fill="#f2a6b8"><circle cx="14" cy="38" r="2.6"/><circle cx="46" cy="39" r="2.6"/></g><g fill="#ffd36b"><circle cx="26" cy="39" r="2.6"/><circle cx="58" cy="38" r="2.6"/></g></svg>';
+ if(S.o[5]>0)h+='<svg class="gi" viewBox="0 0 30 56" style="right:27%;bottom:34px;width:28px"><rect x="14" y="22" width="3" height="34" fill="#6b5240"/><rect x="4" y="8" width="23" height="16" fill="#c9a577"/><path d="M1 10 15.5 0 30 10Z" fill="#b5654a"/><circle cx="15.5" cy="16" r="3" fill="#4a3a2a"/></svg>';
+ if(S.o[7]>0)h+='<div class="gi hv" style="right:11%;bottom:22px;width:32px"><svg viewBox="0 0 28 34" style="display:block;width:100%"><rect x="3" y="24" width="22" height="8" rx="2" fill="#e0b24a"/><rect x="5" y="14" width="18" height="10" rx="2" fill="#f0c860"/><path d="M4 14Q14 0 24 14Z" fill="#c98f2e"/><rect x="11" y="27" width="6" height="3" rx="1" fill="#5b4a3a"/></svg><span class="bz" style="--a:0s">🐝</span><span class="bz" style="--a:-.9s;left:14px">🐝</span><span class="bz" style="--a:-1.7s;left:2px;top:6px">🐝</span></div>';
+ for(i=0;i<fc;i++)h+=fSvg(i,se==="spring"&&i%2===1);
+ if(mush)for(i=0;i<MU.length;i++){b=MU[i];h+='<svg class="gi mu" viewBox="0 0 24 26" style="left:'+b[0]+'%;bottom:'+b[1]+'px;width:20px"><rect x="10" y="12" width="5" height="12" rx="2" fill="#f0e6d2"/><path d="M2 14Q2 2 12 2Q22 2 22 14Z" fill="#d24a3e"/><circle cx="8" cy="8" r="1.8" fill="#fff"/><circle cx="15" cy="6" r="1.5" fill="#fff"/><circle cx="17" cy="11" r="1.4" fill="#fff"/></svg>'}
+ $("gd").innerHTML=h;$("gd").classList.toggle("gh",S.o[6]>0);
+ if(mush&&!S.ev.mu){S.ev.mu=1;checkAch()}
+}
+
 var cur=-1,msgT;
 function say(t){var m=$("msg");m.textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){m.textContent=""},6000)}
-var lastS="";
+var lastS="",curKey="";
 function bloomOn(){document.body.setAttribute("data-bloom",stage()>=4&&!isRain(WX)&&WX!=="snow"?"1":"0")}
 function drawStage(first){
-  var s=stage();
-  if(s!==cur){var was=cur;cur=s;$("plant").innerHTML=plant(s);$("sn").textContent=ST[s].n;bloomOn();if(was>=0&&!first){say(ST[s].m);growSnd()}}
-  var nx=ST[s+1],p=nx?(S.t-ST[s].t)/(nx.t-ST[s].t):1;$("gb").style.width=Math.min(100,p*100)+"%";
-  var v=(nx?Math.min(5,s+p):5).toFixed(2);if(v!==lastS){lastS=v;$("fd").style.setProperty("--s",v)}
+  var s=stage(),LS=ST.length-1,nx=ST[s+1],p=nx?Math.min(1,Math.max(0,(S.t-ST[s].t)/(nx.t-ST[s].t))):1,q=s>=LS?0:Math.floor(p*12),key=s+":"+q+":"+season()+":"+S.k;
+  if(s!==cur){var was=cur;cur=s;$("sn").textContent=ST[s].n;bloomOn();if(was>=0&&!first){say(ST[s].m);growSnd()}}
+  if(key!==curKey){curKey=key;$("plant").innerHTML=plant(s,q/12)}
+  $("gb").style.width=Math.min(100,p*100)+"%";
+  var v=(nx?Math.min(LS,s+p):LS).toFixed(2);if(v!==lastS){lastS=v;$("fd").style.setProperty("--s",v)}
   $("nx").textContent=nx?"До «"+nx.n+"»: "+fmt(Math.ceil(nx.t-S.t))+" капель":"Это последняя стадия. Теперь можно просто наслаждаться садом.";
 }
 function upd(){
-  $("dr").textContent=fmt(S.d);$("rt").textContent=fmtR(rate()+clickRate());$("pc").textContent=fmt(1+S.o[0]);
-  var b=$("ups").children;
-  for(var i=0;i<5;i++){var c=cost(i);b[i].querySelector(".c").textContent=fmt(c)+" капель";b[i].querySelector("small").textContent="Есть: "+S.o[i];b[i].disabled=S.d<c}
-  drawStage(false);updKinds();checkAch();
+  $("dr").textContent=fmt(S.d);$("rt").textContent=fmtR(rate()+clickRate());$("pc").textContent=fmt(tap());
+  var b=UB;
+  for(var i=0;i<UP.length;i++){var c=cost(i);b[i].querySelector(".c").textContent=fmt(c)+" капель";b[i].querySelector("small").textContent="Есть: "+S.o[i];b[i].disabled=S.d<c}
+  drawStage(false);updKinds();drawGarden();updPr();checkAch();
 }
+var UB=[];
 function ups(){
-  $("ups").innerHTML=UP.map(function(u,i){return '<button class="up" type="button" data-i="'+i+'"><b><em aria-hidden="true">'+u.i+'</em>'+u.n+'</b><span class="d">'+u.d+'</span><span class="c"></span><small></small></button>'}).join("");
+  var ord=UP.map(function(u,i){return i}).sort(function(a,b){return UP[a].b-UP[b].b});
+  $("ups").innerHTML=ord.map(function(i){var u=UP[i];return '<button class="up" type="button" data-i="'+i+'"><b><em aria-hidden="true">'+u.i+'</em>'+u.n+'</b><span class="d">'+u.d+'</span><span class="c"></span><small></small></button>'}).join("");
+  UB=[];[].forEach.call($("ups").children,function(b){UB[+b.dataset.i]=b});
 }
-$("ups").onclick=function(e){var b=e.target.closest(".up");if(!b)return;var i=+b.dataset.i,c=cost(i);if(S.d<c)return;S.d-=c;S.o[i]++;upSnd(i);fireflies();save();upd()};
+$("ups").onclick=function(e){var b=e.target.closest(".up");if(!b)return;var i=+b.dataset.i,c=cost(i);if(S.d<c)return;S.d-=c;S.o[i]++;upSnd(i);vib(12);fireflies();save();upd()};
 $("plant").onclick=function(e){
-  var p=1+S.o[0],gold=Math.random()<.02,gb=0;S.d+=p;S.t+=p;CL.push([Date.now(),p]);if(gold){gb=Math.ceil(p*20+rate()*10);S.d+=gb;S.t+=gb;S.ev.gd=1;say("Золотая капля! +"+fmt(gb)+" капель");checkAch();if(snd&&AC)chime()}else if(snd&&AC)blip();
+  var p=tap(),gold=Math.random()<.02,gb=0;S.d+=p;S.t+=p;CL.push([Date.now(),p]);if(gold){gb=Math.ceil(p*20+rate()*10);S.d+=gb;S.t+=gb;S.ev.gd=1;say("Золотая капля! +"+fmt(gb)+" капель");checkAch();if(snd&&AC)chime()}else if(snd&&AC)blip();vib(gold?[12,40,24]:8);
   var f=document.createElement("span"),r=$("fd").getBoundingClientRect(),cx=e.clientX?e.clientX-r.left:r.width/2,cy=e.clientY?e.clientY-r.top:r.height/2;
   f.className=gold?"fl gold":"fl";f.textContent=gold?"✨ +"+fmt(p+gb):"+"+p;f.style.left=cx-10+"px";f.style.top=cy-20+"px";$("fd").appendChild(f);setTimeout(function(){f.remove()},1100);
   var s=$("plant").firstChild;if(s){s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop")}
@@ -338,14 +423,14 @@ var AGS=[
 {id:"a1",n:"Первая капля",d:"Полейте сад впервые",f:function(){return S.t>=1}},
 {id:"a2",n:"Сто капель",d:"Соберите 100 капель",f:function(){return S.t>=100}},
 {id:"a3",n:"Росток",d:"Вырастите росток",f:function(){return stage()>=1}},
-{id:"a4",n:"Сад поливается сам",d:"Купите первое улучшение с автополивом",f:function(){return S.o[1]+S.o[2]+S.o[3]+S.o[4]>0}},
+{id:"a4",n:"Сад поливается сам",d:"Купите первое улучшение с автополивом",f:function(){return S.o.slice(1).some(function(v){return v>0})}},
 {id:"a5",n:"Деревце",d:"Вырастите деревце",f:function(){return stage()>=3}},
 {id:"a6",n:"Светлячки",d:"Позовите светлячков",f:function(){return S.o[3]>0}},
 {id:"a7",n:"Цветение",d:"Дождитесь цветов на дереве",f:function(){return stage()>=4}},
 {id:"a8",n:"Новый вид",d:"Выберите другое дерево",f:function(){return S.k!==0}},
 {id:"a9",n:"Ночной садовник",d:"Загляните в сад ночью",f:function(){return TOD==="night"}},
 {id:"a10",n:"Ранняя пташка",d:"Загляните в сад на рассвете",f:function(){return TOD==="dawn"}},
-{id:"a11",n:"Волшебный сад",d:"Дойдите до последней стадии",f:function(){return stage()>=5}},
+{id:"a11",n:"Волшебный сад",d:"Дойдите до «Волшебного сада»",f:function(){return stage()>=5}},
 {id:"a12",n:"Десять тысяч",d:"Соберите 10 000 капель",f:function(){return S.t>=10000}},
 {id:"a13",n:"Первый гость",d:"Примите гостя в саду",f:function(){return Object.keys(S.g).reduce(function(a,k){return a+S.g[k]},0)>=1}},
 {id:"a14",n:"Друг бабочек",d:"Встретьте трёх бабочек",f:function(){return (S.g.bf||0)>=3}},
@@ -370,7 +455,18 @@ var AGS=[
 {id:"a33",n:"Квакушка",d:"Встретьте лягушку",f:function(){return (S.g.frog||0)>=1}},
 {id:"a34",n:"Золотая капля",d:"Найдите золотую каплю",f:function(){return !!S.ev.gd}},
 {id:"a35",n:"Полнолуние",d:"Загляните в сад в полнолуние",f:function(){return TOD==="night"&&Math.abs(moonP()-.5)<.04}},
-{id:"a36",n:"Следы на снегу",d:"Увидьте следы на снегу",f:function(){return !!S.ev.tr}}];
+{id:"a36",n:"Следы на снегу",d:"Увидьте следы на снегу",f:function(){return !!S.ev.tr}},
+{id:"a37",n:"Звездопад",d:"Увидьте метеоритный дождь",f:function(){return !!S.ev.ms}},
+{id:"a38",n:"Подснежники",d:"Загляните в сад весной, когда расцвели подснежники",f:function(){return season()==="spring"&&flowerCount()>0}},
+{id:"a39",n:"Грибной дождь",d:"Найдите грибы после дождя",f:function(){return !!S.ev.mu}},
+{id:"a40",n:"Новая жизнь",d:"Переродите сад впервые",f:function(){return S.rc>=1}},
+{id:"a41",n:"Круг жизни",d:"Переродите сад три раза",f:function(){return S.rc>=3}},
+{id:"a42",n:"Свой скворечник",d:"Повесьте скворечник",f:function(){return S.o[5]>0}},
+{id:"a43",n:"Зимой тоже цветёт",d:"Постройте теплицу",f:function(){return S.o[6]>0}},
+{id:"a44",n:"Пасечник",d:"Заведите пчёл",f:function(){return S.o[7]>0}},
+{id:"a45",n:"Древо жизни",d:"Дойдите до стадии «Древо жизни»",f:function(){return stage()>=6}},
+{id:"a46",n:"Звёздное древо",d:"Дойдите до стадии «Звёздное древо»",f:function(){return stage()>=7}},
+{id:"a47",n:"Цветочная поляна",d:"Вырастите шестнадцать цветов в саду",f:function(){return flowerCount()>=16}}];
 function renderAch(){$("ag").innerHTML=AGS.map(function(a){var on=S.a.indexOf(a.id)>-1;return '<div class="a'+(on?' on':'')+'"><b>'+a.n+'</b><span>'+(on?a.d:"Пока закрыто")+'</span></div>'}).join("");$("ac").textContent="Открыто "+S.a.length+" из "+AGS.length}
 function checkAch(){var nw=null;AGS.forEach(function(a){if(S.a.indexOf(a.id)<0&&a.f()){S.a.push(a.id);nw=a}});if(nw){renderAch();if(!quiet){say("Достижение: "+nw.n);achSnd()}save()}}
 var IC_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>',IC_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -380,7 +476,7 @@ function season(){var m=new Date().getMonth();return m===11||m<2?"winter":m<5?"s
 function pickW(){var l=WP[season()],r=Math.random()*100,a=0;for(var i=0;i<l.length;i++){a+=l[i][1];if(r<a)return l[i][0]}return"clear"}
 function setW(w){var pw=WX;WX=w;var L=$("wx"),n=w==="rain"?46:w==="storm"?72:w==="snow"?38:w==="leaves"?16:0;L.className="wx "+(w==="storm"?"rain storm":w);L.innerHTML="";
  for(var i=0;i<n;i++){var e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.animationDuration=(isRain(w)?.7+Math.random()*.5:6+Math.random()*6)+"s"+(w==="leaves"?",3s":"");e.style.animationDelay=(-Math.random()*8)+"s";L.appendChild(e)}
- $("wl").textContent=SN[season()]+", "+WXN[w]+(w==="rain"?": дождь поливает сад, +20% капель":w==="storm"?": сад получает +30% капель":"");if(w==="snow")snowUntil=Date.now()+12*60000;if(isRain(pw)&&!isRain(w))dewUntil=Date.now()+6*60000;lvl();upd();checkAch();updDeco();bloomOn();if(isRain(pw)&&!isRain(w)&&TOD!=="night"&&Math.random()<.7)rainbow()}
+ $("wl").textContent=SN[season()]+", "+WXN[w]+(w==="rain"?": дождь поливает сад, +20% капель":w==="storm"?": сад получает +30% капель":"");if(w==="snow")snowUntil=Date.now()+12*60000;if(isRain(pw)&&!isRain(w)){dewUntil=Date.now()+6*60000;mushUntil=Date.now()+10*60000}lvl();upd();checkAch();updDeco();bloomOn();if(isRain(pw)&&!isRain(w)&&TOD!=="night"&&Math.random()<.7)rainbow()}
 var GK={bf:{e:"🦋",n:"Бабочка",y:[22,55],t:14},bird:{e:"🐦",n:"Птичка",y:[12,40],t:11},cat:{e:"🐈",n:"Кот",g:1,t:26},hog:{e:"🦔",n:"Ёжик",g:1,t:30},bee:{e:"🐝",n:"Пчела",y:[30,60],t:12},fox:{e:"🦊",n:"Лиса",g:1,t:28},deer:{e:"🦌",n:"Олень",g:1,t:34},owl:{e:"🦉",n:"Сова",y:[10,30],t:13},frog:{e:"🐸",n:"Лягушка",g:1,t:30}},gEl=null;
 function gPick(){var t=TOD,s=season(),a=[],r=isRain(WX),add=function(k,n){for(var i=0;i<n;i++)a.push(k)};
  if(WX==="storm")return null;
@@ -391,10 +487,12 @@ function gPick(){var t=TOD,s=season(),a=[],r=isRain(WX),add=function(k,n){for(va
  if(t==="dawn"&&s!=="summer")add("deer",WX==="fog"?2:1);
  if(t==="night"&&!r)add("owl",2);
  if(s==="autumn")add("hog",1);
+ if(!r&&(t==="day"||t==="dawn")&&S.o[5]>0)add("bird",3);
+ if(!r&&t==="day"&&s!=="winter"&&S.o[7]>0)add("bee",3);
  if((s==="spring"||s==="summer")&&(r||WX==="fog"||t==="dusk"))add("frog",r?3:1);
  return a.length?a[Math.floor(Math.random()*a.length)]:null}
 function guest(){if(gEl||document.hidden)return;var k=gPick();if(!k)return;var g=GK[k],b=document.createElement("button");b.type="button";b.className="guest";b.setAttribute("aria-label",g.n+": нажмите, чтобы получить подарок");if(g.g)b.style.bottom=(44+Math.random()*34)+"px";else b.style.top=(g.y[0]+Math.random()*(g.y[1]-g.y[0]))+"%";b.style.setProperty("--t",g.t+"s");b.innerHTML="<span>"+g.e+"</span>";
- b.onclick=function(){var bn=Math.ceil(rate()*30+10*(1+S.o[0]));S.d+=bn;S.t+=bn;S.g[k]=(S.g[k]||0)+1;if(snd&&AC)chime();b.remove();gEl=null;say(g.n+": +"+fmt(bn)+" капель в подарок");upd();save()};
+ b.onclick=function(){var bn=Math.ceil(rate()*30+10*(1+S.o[0]));S.d+=bn;S.t+=bn;S.g[k]=(S.g[k]||0)+1;vib(18);if(snd&&AC)chime();b.remove();gEl=null;say(g.n+": +"+fmt(bn)+" капель в подарок");upd();save()};
  $("fd").appendChild(b);gEl=b;gsnd(k);setTimeout(function(){if(gEl===b){b.remove();gEl=null}},g.t*1000+800)}
 function gLoop(){setTimeout(function(){guest();gLoop()},35000+Math.random()*45000)}
 function dk(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -409,17 +507,19 @@ var SC=[261.63,293.66,329.63,392,440,523.25,587.33],mT=0,cT=0;
 function lvl(){if(!GN||!AC)return;GN.gain.setTargetAtTime(snd&&isRain(WX)?(WX==="storm"?.28:.2):0,AC.currentTime,.8);if(WG)WG.gain.setTargetAtTime(snd?wbase():0,AC.currentTime,.8);if(FG)FG.gain.setTargetAtTime(snd&&WX==="fog"?.03:0,AC.currentTime,1.5);if(MG)MG.gain.setTargetAtTime(snd?(WX==="fog"?.35:.7):0,AC.currentTime,.8)}
 function note(){if(!snd||!AC||!MG)return;var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type="sine";o.frequency.value=SC[Math.floor(Math.random()*SC.length)]*(TOD==="night"?.5:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.06);g.gain.exponentialRampToValueAtTime(.0008,t+3.2);o.connect(g);g.connect(MG);o.start(t);o.stop(t+3.3)}
 function musicLoop(){clearTimeout(mT);if(!snd)return;note();if(Math.random()<.35)setTimeout(note,500);mT=setTimeout(musicLoop,2200+Math.random()*3200)}
-function chirp(){if(!snd||!AC||isRain(WX)||season()==="winter"||(TOD!=="dusk"&&TOD!=="night"))return;var t=AC.currentTime;for(var i=0;i<3;i++){var o=AC.createOscillator(),g=AC.createGain(),s=t+i*.09;o.type="sine";o.frequency.value=4300+Math.random()*200;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.012,s+.01);g.gain.linearRampToValueAtTime(0,s+.05);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+.06)}}
+function chirp(){if(!snd||!AC||isRain(WX)||season()==="winter"||(TOD!=="dusk"&&TOD!=="night"))return;var t=AC.currentTime;for(var i=0;i<3;i++){var o=AC.createOscillator(),g=AC.createGain(),s=t+i*.09;o.type="sine";o.frequency.value=4300+Math.random()*200;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.012,s+.01);g.gain.linearRampToValueAtTime(0,s+.05);o.connect(g);g.connect(OUT);o.start(s);o.stop(s+.06)}}
 var bT=0;
 function birdOk(){return snd&&AC&&(TOD==="day"||TOD==="dawn")&&(WX==="clear"||WX==="leaves")&&!(season()==="winter"&&WX!=="clear")}
-function tweet(f){if(!f&&!birdOk())return;var t=AC.currentTime+.02,v=WX==="fog"?.6:1,base=2300+Math.random()*1700,n=2+Math.floor(Math.random()*4),k=Math.random()<.5;for(var i=0;i<n;i++){var o=AC.createOscillator(),g=AC.createGain(),s=t+i*(.11+Math.random()*.05),f=base*(1+(Math.random()-.5)*.25);o.type="sine";o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(k?f*1.35:f*.75,s+.08);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.022*v,s+.015);g.gain.linearRampToValueAtTime(0,s+.09);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+.1)}}
+function tweet(f){if(!f&&!birdOk())return;var t=AC.currentTime+.02,v=WX==="fog"?.6:1,base=2300+Math.random()*1700,n=2+Math.floor(Math.random()*4),k=Math.random()<.5;for(var i=0;i<n;i++){var o=AC.createOscillator(),g=AC.createGain(),s=t+i*(.11+Math.random()*.05),f=base*(1+(Math.random()-.5)*.25);o.type="sine";o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(k?f*1.35:f*.75,s+.08);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.022*v,s+.015);g.gain.linearRampToValueAtTime(0,s+.09);o.connect(g);g.connect(OUT);o.start(s);o.stop(s+.1)}}
 function birdLoop(){clearTimeout(bT);if(!snd)return;tweet();if(Math.random()<.3)setTimeout(tweet,350);bT=setTimeout(birdLoop,(WX==="fog"?3500:2000)+Math.random()*4500)}
 function cricketLoop(){clearTimeout(cT);if(!snd)return;chirp();cT=setTimeout(cricketLoop,1100+Math.random()*1500)}
 var burst=false;
 function rainbow(){var r=$("rb");rbSnd();r.classList.add("on");S.ev.rb=1;checkAch();say("После дождя появилась радуга.");setTimeout(function(){r.classList.remove("on")},45000)}
 function fireBurst(){ffSnd();burst=true;$("ffs").classList.add("burst");fireflies();var bn=Math.ceil(rate()*20+20);S.d+=bn;S.t+=bn;S.ev.ff=1;upd();say("Светлячки закружились в танце: +"+fmt(bn)+" капель");setTimeout(function(){burst=false;$("ffs").classList.remove("burst");fireflies()},25000)}
 function aurora(){var a=$("au");auraSnd();a.classList.add("on");S.ev.au=1;checkAch();say("В небе появилось северное сияние.");setTimeout(function(){a.classList.remove("on")},60000)}
-function evt(){if(document.hidden)return;if((TOD==="dusk"||TOD==="night")&&season()!=="winter"&&Math.random()<.45)fireBurst();else if(TOD==="night"&&season()==="winter"&&Math.random()<.7)aurora()}
+function meteors(){var m=$("mts");m.innerHTML="";for(var i=0;i<10;i++){var e=document.createElement("i");e.className="mt";e.style.left=(30+Math.random()*70)+"%";e.style.top=(Math.random()*30)+"%";e.style.setProperty("--dl",(Math.random()*7)+"s");m.appendChild(e)}
+ var bn=Math.ceil(rate()*25+40);S.d+=bn;S.t+=bn;S.ev.ms=1;ffSnd();say("Метеоритный дождь! +"+fmt(bn)+" капель");checkAch();upd();setTimeout(function(){m.innerHTML=""},12000)}
+function evt(){if(document.hidden)return;var nt=TOD==="night"&&!isRain(WX)&&WX!=="fog";if(nt&&Math.random()<.2)meteors();else if((TOD==="dusk"||TOD==="night")&&season()!=="winter"&&Math.random()<.45)fireBurst();else if(TOD==="night"&&season()==="winter"&&Math.random()<.7)aurora()}
 function evLoop(){setTimeout(function(){evt();evLoop()},90000+Math.random()*90000)}
 function showName(){$("gn").textContent=S.n||"Тихий сад";document.title=S.n?S.n+" · Тихий сад":"Тихий сад"}
 $("ge").onclick=function(){var i=$("gni");i.value=S.n;i.hidden=false;$("gn").hidden=true;this.hidden=true;i.focus();i.select()};
@@ -452,32 +552,47 @@ $("msh").onclick=function(){if(shF&&navigator.share)navigator.share({files:[shF]
 $("mx").onclick=function(){$("md").hidden=true};
 $("md").onclick=function(e){if(e.target===this)this.hidden=true};
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("md").hidden)$("md").hidden=true});
-var FG=null,WB=null,WG=null,NB=null,AC=null,GN=null,MG=null,snd=false;
+var FG=null,WB=null,WG=null,NB=null,AC=null,GN=null,MG=null,OUT=null,MB=null,snd=false;
 function rainOn(){
  try{
-  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();OUT=AC.createGain();OUT.gain.value=SET.n;OUT.connect(AC.destination);MB=AC.createGain();MB.gain.value=SET.m;MB.connect(AC.destination);
    var len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0),l=0;
    for(var i=0;i<len;i++){var w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.5}
    var src=AC.createBufferSource();src.buffer=buf;src.loop=true;
    var hp=AC.createBiquadFilter();hp.type="highpass";hp.frequency.value=400;
-   GN=AC.createGain();GN.gain.value=0;MG=AC.createGain();MG.gain.value=0;var dl=AC.createDelay(1),fb=AC.createGain();dl.delayTime.value=.42;fb.gain.value=.38;MG.connect(AC.destination);MG.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(AC.destination);
-   src.connect(hp);hp.connect(GN);GN.connect(AC.destination);NB=buf;var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=600;WG=AC.createGain();WG.gain.value=0;src.connect(lp);lp.connect(WG);WG.connect(AC.destination);src.start();WB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);var wd=WB.getChannelData(0);for(var j=0;j<wd.length;j++)wd[j]=Math.random()*2-1;FG=AC.createGain();FG.gain.value=0;var am=AC.createGain(),dlp=AC.createBiquadFilter();am.gain.value=.5;dlp.type="lowpass";dlp.frequency.value=500;[[130.8,0],[196,.6],[98,0]].forEach(function(x){var o=AC.createOscillator();o.type="sine";o.frequency.value=x[0]+x[1];o.connect(am);o.start()});var lf=AC.createOscillator(),lg=AC.createGain();lf.frequency.value=.1;lg.gain.value=.35;lf.connect(lg);lg.connect(am.gain);lf.start();am.connect(dlp);dlp.connect(FG);FG.connect(AC.destination)}
+   GN=AC.createGain();GN.gain.value=0;MG=AC.createGain();MG.gain.value=0;var dl=AC.createDelay(1),fb=AC.createGain();dl.delayTime.value=.42;fb.gain.value=.38;MG.connect(MB);MG.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(MB);
+   src.connect(hp);hp.connect(GN);GN.connect(OUT);NB=buf;var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=600;WG=AC.createGain();WG.gain.value=0;src.connect(lp);lp.connect(WG);WG.connect(OUT);src.start();WB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);var wd=WB.getChannelData(0);for(var j=0;j<wd.length;j++)wd[j]=Math.random()*2-1;FG=AC.createGain();FG.gain.value=0;var am=AC.createGain(),dlp=AC.createBiquadFilter();am.gain.value=.5;dlp.type="lowpass";dlp.frequency.value=500;[[130.8,0],[196,.6],[98,0]].forEach(function(x){var o=AC.createOscillator();o.type="sine";o.frequency.value=x[0]+x[1];o.connect(am);o.start()});var lf=AC.createOscillator(),lg=AC.createGain();lf.frequency.value=.1;lg.gain.value=.35;lf.connect(lg);lg.connect(am.gain);lf.start();am.connect(dlp);dlp.connect(FG);FG.connect(OUT)}
   if(AC.state==="suspended")AC.resume();
   lvl();musicLoop();cricketLoop();birdLoop();frogLoop();owlLoop();brookLoop();wxLoop();return true
  }catch(e){return false}
 }
-function blip(){try{var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(500+Math.random()*150,t);o.frequency.exponentialRampToValueAtTime(1100+Math.random()*300,t+.09);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.25)}catch(e){}}
+function blip(){try{var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.setValueAtTime(500+Math.random()*150,t);o.frequency.exponentialRampToValueAtTime(1100+Math.random()*300,t+.09);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g);g.connect(OUT);o.start(t);o.stop(t+.25)}catch(e){}}
 $("sd").onclick=function(){snd=!snd;if(snd){if(!rainOn())snd=false}else lvl();this.innerHTML=snd?IC_ON:IC_OFF;this.setAttribute("aria-pressed",snd)};
 function toCode(){try{return btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){return""}}
 function fromCode(t){try{return norm(JSON.parse(decodeURIComponent(escape(atob(t.trim())))))}catch(e){return null}}
 $("ex").onclick=function(){save();var c=toCode();if(!c)return;var done=function(){say("Код сохранения скопирован. Вставьте его на другом устройстве через «Загрузить сохранение».")};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(done,function(){window.prompt("Скопируйте код сохранения:",c)});else window.prompt("Скопируйте код сохранения:",c)};
 $("im").onclick=function(){var t=window.prompt("Вставьте код сохранения. Текущий сад будет заменён.");if(!t)return;var x=fromCode(t);if(!x){say("Не получилось прочитать код сохранения.");return}
-  S=x;S.ts=Date.now();cur=-1;lastS="";applyKind();save();fireflies();renderAch();showName();updGift();drawStage(true);upd();say("Сохранение загружено.")};
+  backup();S=x;S.ts=Date.now();cur=-1;curKey="";lastS="";applyKind();save();fireflies();renderAch();showName();updGift();drawStage(true);upd();say("Сохранение загружено.")};
+function seedGain(){return Math.max(1,Math.floor(Math.sqrt(S.t/4000)))}
+var rbf=0;
+function updPr(){var can=S.t>=ST[5].t,g=seedGain(),b=$("prb");
+ $("prt").textContent="Когда сад дорастёт до «"+ST[5].n+"» ("+fmt(ST[5].t)+" капель), его можно посадить заново. Каждое золотое семя навсегда даёт +10% ко всем каплям, а с каждым перерождением открывается новое дерево. Капли и улучшения сбрасываются. У вас сейчас "+S.sd+" "+plu(S.sd,"семя","семени","семян")+" (бонус +"+Math.round(S.sd*10)+"%), перерождений: "+S.rc+".";
+ b.disabled=!can;b.textContent=!can?"Нужен «"+ST[5].n+"»: ещё "+fmt(Math.ceil(ST[5].t-S.t))+" капель":(rbf?"Точно переродить? Нажмите ещё раз":"Переродить сад: +"+g+" "+plu(g,"золотое семя","золотых семени","золотых семян"));
+ $("bn").textContent=S.sd>0?"Золотые семена: "+S.sd+" · бонус +"+Math.round(S.sd*10)+"%":""}
+$("prb").onclick=function(){if(S.t<ST[5].t)return;
+ if(!rbf){rbf=1;updPr();setTimeout(function(){rbf=0;updPr()},4000);return}
+ rbf=0;backup();var g=seedGain();S.sd+=g;S.rc++;S.d=0;S.t=0;S.o=UP.map(function(){return 0});S.ts=Date.now();CL=[];cur=-1;curKey="";
+ applyKind();resetSnd();save();fireflies();drawStage(true);upd();updUn();say("Сад переродился: +"+g+" "+plu(g,"золотое семя","золотых семени","золотых семян")+". Бонус к каплям: +"+Math.round(S.sd*10)+"%.");checkAch()};
+function backup(){try{localStorage.setItem("quietgarden_bak",JSON.stringify({at:Date.now(),s:S}))}catch(e){}}
+function getBak(){try{var b=JSON.parse(localStorage.getItem("quietgarden_bak"));if(b&&b.s)return b}catch(e){}return null}
+function updUn(){var b=getBak(),u=$("un");u.hidden=!b;if(b)u.textContent="Вернуть прошлый сад ("+new Date(b.at).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+")"}
+$("un").onclick=function(){var b=getBak(),x=b&&norm(b.s);if(!x)return;backup();S=x;S.ts=Date.now();cur=-1;curKey="";applyKind();save();fireflies();renderAch();showName();updGift();drawStage(true);upd();updUn();say("Прошлый сад возвращён.")};
+
 var rb=0;
 $("rs").onclick=function(){
   if(!rb){rb=1;this.textContent="Точно начать заново? Нажмите ещё раз";setTimeout(function(){rb=0;$("rs").textContent="Начать заново"},4000);return}
-  rb=0;this.textContent="Начать заново";S={d:0,t:0,o:[0,0,0,0,0],k:0,a:S.a,g:S.g,gd:S.gd,gs:S.gs,w:S.w,n:S.n,ev:S.ev,tm:S.tm,ts:Date.now()};cur=-1;resetSnd();applyKind();save();fireflies();drawStage(true);upd();say("Сад начался заново.")
+  rb=0;this.textContent="Начать заново";backup();S={d:0,t:0,o:UP.map(function(){return 0}),k:0,a:S.a,g:S.g,gd:S.gd,gs:S.gs,w:S.w,n:S.n,ev:S.ev,tm:S.tm,ts:Date.now(),sd:0,rc:0,ku:[0]};cur=-1;curKey="";resetSnd();applyKind();save();fireflies();drawStage(true);upd();updUn();say("Сад начался заново. Вернуть прошлый можно кнопкой внизу.")
 };
 
 function isRain(w){return w==="rain"||w==="storm"}
@@ -494,7 +609,7 @@ function pumpSvg(){return '<svg viewBox="0 0 60 44" aria-hidden="true"><ellipse 
 function buildDecor(se){var L=se==="spring"?[[3,16,dropSvg],[80,16,dropSvg],[18,10,dropSvg]]:se==="summer"?[[3,9,sunSvg],[86,9,sunSvg],[14,7,sunSvg]]:se==="autumn"?[[3,15,pumpSvg],[82,13,pumpSvg],[17,9,pumpSvg]]:[],h="";
  L.forEach(function(it,i){h+=it[2]().replace("<svg ",'<svg style="left:'+it[0]+'%;width:'+it[1]+'%;animation-delay:-'+(i*1.7)+'s" ')});$("dc").innerHTML=h}
 function updDeco(){var se=season(),b=document.body,n=Date.now();b.setAttribute("data-wx",WX);b.setAttribute("data-season",se);
- if(se!==dcS){dcS=se;buildDecor(se)}
+ if(se!==dcS){dcS=se;buildDecor(se);applyKind()}drawGarden();
  $("dw").classList.toggle("on",TOD==="dawn"||n<dewUntil);
  var tr=n<snowUntil;$("trk").classList.toggle("on",tr);if(tr&&!S.ev.tr){S.ev.tr=1;checkAch()}
  $("fdr").classList.toggle("bd",se==="winter"&&(TOD==="dawn"||TOD==="day")&&!isRain(WX))}
@@ -505,15 +620,15 @@ function updDeco(){var se=season(),b=document.body,n=Date.now();b.setAttribute("
  PW.forEach(function(c){e=document.createElement("span");e.textContent="🐾";e.style.left=c[0]+"%";e.style.bottom=c[1]+"px";e.style.transform="rotate("+c[2]+"deg)";tk.appendChild(e)});
  for(i=0;i<12;i++){e=document.createElement("i");e.style.left=22+Math.random()*56+"%";e.style.top=6+Math.random()*30+"%";e.style.setProperty("--d",7+Math.random()*6+"s");e.style.setProperty("--l",-Math.random()*12+"s");e.style.setProperty("--dx",(Math.random()*90-45)+"px");pt.appendChild(e)}})();
 function flash(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;var l=$("lf");l.classList.remove("on");void l.offsetWidth;l.classList.add("on")}
-function thunder(far){if(!snd||!AC||!NB)return;try{var t=AC.currentTime,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),pk=far?.22:.55,dur=far?4.5:3.8;s.buffer=NB;s.loop=true;f.type="lowpass";f.frequency.value=far?90:130;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.35);g.gain.linearRampToValueAtTime(pk*.5,t+1.1);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t,Math.random());s.stop(t+dur+.1)}catch(e){}}
+function thunder(far){if(!snd||!AC||!NB)return;try{var t=AC.currentTime,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),pk=far?.22:.55,dur=far?4.5:3.8;s.buffer=NB;s.loop=true;f.type="lowpass";f.frequency.value=far?90:130;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.35);g.gain.linearRampToValueAtTime(pk*.5,t+1.1);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);g.connect(OUT);s.start(t,Math.random());s.stop(t+dur+.1)}catch(e){}}
 function thLoop(){setTimeout(function(){if(!document.hidden){if(WX==="storm"){flash();setTimeout(function(){thunder(false)},500+Math.random()*2200)}else if(WX==="rain"&&Math.random()<.25)thunder(true)}thLoop()},(WX==="storm"?7000:20000)+Math.random()*(WX==="storm"?13000:30000))}
 function gust(){if(document.hidden)return;document.body.classList.add("gust");if(snd&&AC&&WG)WG.gain.setTargetAtTime(wbase()+.16,AC.currentTime,.7);setTimeout(function(){document.body.classList.remove("gust");lvl()},5500)}
 function gustLoop(){setTimeout(function(){gust();gustLoop()},(WX==="leaves"||WX==="storm"?12000:25000)+Math.random()*(WX==="leaves"?15000:35000))}
-function tn(f,at,d,g,ty,f2,fl,att){if(!snd||!AC)return;var t=AC.currentTime+at,o=AC.createOscillator(),a=AC.createGain(),n=o;o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.8);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+(att||Math.min(.015,d/4)));a.gain.exponentialRampToValueAtTime(.0008,t+d);if(fl){var l=AC.createBiquadFilter();l.type="lowpass";l.frequency.value=fl;o.connect(l);n=l}n.connect(a);a.connect(AC.destination);o.start(t);o.stop(t+d+.05)}
-function nz(at,d,fc,q,g){if(!snd||!AC||!WB)return;var t=AC.currentTime+at,s=AC.createBufferSource(),b=AC.createBiquadFilter(),a=AC.createGain();s.buffer=WB;s.loop=true;b.type="bandpass";b.frequency.value=fc;b.Q.value=q;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+d*.3);a.gain.linearRampToValueAtTime(0,t+d);s.connect(b);b.connect(a);a.connect(AC.destination);s.start(t,Math.random()*.5);s.stop(t+d+.05)}
+function tn(f,at,d,g,ty,f2,fl,att){if(!snd||!AC)return;var t=AC.currentTime+at,o=AC.createOscillator(),a=AC.createGain(),n=o;o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.8);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+(att||Math.min(.015,d/4)));a.gain.exponentialRampToValueAtTime(.0008,t+d);if(fl){var l=AC.createBiquadFilter();l.type="lowpass";l.frequency.value=fl;o.connect(l);n=l}n.connect(a);a.connect(OUT);o.start(t);o.stop(t+d+.05)}
+function nz(at,d,fc,q,g){if(!snd||!AC||!WB)return;var t=AC.currentTime+at,s=AC.createBufferSource(),b=AC.createBiquadFilter(),a=AC.createGain();s.buffer=WB;s.loop=true;b.type="bandpass";b.frequency.value=fc;b.Q.value=q;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+d*.3);a.gain.linearRampToValueAtTime(0,t+d);s.connect(b);b.connect(a);a.connect(OUT);s.start(t,Math.random()*.5);s.stop(t+d+.05)}
 function chime(){tn(880,0,.8,.04);tn(1318,.12,.9,.035)}
 function fireSnd(){nz(0,.08,1800,.8,.08);nz(.12,.06,2400,.8,.07);nz(.24,.1,2000,.8,.08);tn(330,0,.6,.03);tn(494,.1,.8,.025)}
-function upSnd(i){if(i===0){tn(300,0,.18,.05,"sine",700);nz(0,.2,1800,.8,.05)}else if(i===1){for(var k=0;k<3;k++)tn(1200+Math.random()*600,k*.12,.14,.015,"sine",1800)}else if(i===2){for(var k=0;k<4;k++)tn(500+Math.random()*400,k*.09,.12,.014,"sine",1200)}else if(i===3){for(var k=0;k<5;k++)tn(2000+Math.random()*1500,k*.07,.3,.014)}else{tn(523,0,1.4,.04);tn(784,.02,1.4,.025)}}
+function upSnd(i){if(i===0){tn(300,0,.18,.05,"sine",700);nz(0,.2,1800,.8,.05)}else if(i===1){for(var k=0;k<3;k++)tn(1200+Math.random()*600,k*.12,.14,.015,"sine",1800)}else if(i===2){for(var k=0;k<4;k++)tn(500+Math.random()*400,k*.09,.12,.014,"sine",1200)}else if(i===3){for(var k=0;k<5;k++)tn(2000+Math.random()*1500,k*.07,.3,.014)}else if(i===4){tn(523,0,1.4,.04);tn(784,.02,1.4,.025)}else if(i===5){tweet(1)}else if(i===6){tn(1568,0,.5,.03);tn(2093,.1,.6,.02)}else{tn(180,0,.5,.02,"sawtooth",220,700);tn(220,.4,.5,.02,"sawtooth",170,700)}}
 function growSnd(){[523,659,784].forEach(function(f,i){tn(f,i*.14,.9,.03)})}
 function achSnd(){tn(784,0,.9,.03);tn(1175,.14,1,.025)}
 function starSnd(w){if(!w)tn(2200,0,.9,.012,"sine",500);else{tn(1568,0,.6,.03);tn(2093,.1,.7,.025);tn(2637,.2,.9,.02)}}
@@ -543,21 +658,25 @@ var wT=0;
 function wxTick(){if(!snd||!AC)return;if(WX==="rain"||WX==="storm")drip();else if(WX==="snow")twinkle();else if(WX==="leaves")rustle();else if(WX==="fog"){if(Math.random()<.6)whistle();else fogBell()}else if(WX==="clear"&&(TOD==="day"||TOD==="dawn"||TOD==="dusk"))wChime()}
 function wxLoop(){clearTimeout(wT);if(!snd)return;wxTick();var g=WX==="rain"?[700,1300]:WX==="storm"?[400,800]:WX==="snow"?[3000,5000]:WX==="leaves"?[900,1700]:WX==="fog"?[9000,9000]:[9000,13000];wT=setTimeout(wxLoop,g[0]+Math.random()*g[1])}
 var fT=0,oT=0,brT=0;
-function frog(f){if(!snd||!AC)return;if(!f&&(WX==="snow"||WX==="storm"||(season()!=="spring"&&season()!=="summer")||(TOD!=="dusk"&&TOD!=="night")))return;var t=AC.currentTime+.02,n=2+Math.floor(Math.random()*3),f0=160+Math.random()*40;for(var i=0;i<n;i++){var o=AC.createOscillator(),l=AC.createBiquadFilter(),g=AC.createGain(),s=t+i*.12;o.type="sawtooth";o.frequency.setValueAtTime(f0,s);o.frequency.exponentialRampToValueAtTime(f0*.8,s+.07);l.type="lowpass";l.frequency.value=500;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.025,s+.01);g.gain.linearRampToValueAtTime(0,s+.08);o.connect(l);l.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+.09)}}
+function frog(f){if(!snd||!AC)return;if(!f&&(WX==="snow"||WX==="storm"||(season()!=="spring"&&season()!=="summer")||(TOD!=="dusk"&&TOD!=="night")))return;var t=AC.currentTime+.02,n=2+Math.floor(Math.random()*3),f0=160+Math.random()*40;for(var i=0;i<n;i++){var o=AC.createOscillator(),l=AC.createBiquadFilter(),g=AC.createGain(),s=t+i*.12;o.type="sawtooth";o.frequency.setValueAtTime(f0,s);o.frequency.exponentialRampToValueAtTime(f0*.8,s+.07);l.type="lowpass";l.frequency.value=500;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.025,s+.01);g.gain.linearRampToValueAtTime(0,s+.08);o.connect(l);l.connect(g);g.connect(OUT);o.start(s);o.stop(s+.09)}}
 function frogLoop(){clearTimeout(fT);if(!snd)return;if(Math.random()<.6)frog();fT=setTimeout(frogLoop,2500+Math.random()*5000)}
-function owl(f){if(!snd||!AC)return;if(!f&&((TOD!=="night"&&WX!=="fog")||isRain(WX)||WX==="snow"))return;var t=AC.currentTime+.02,n=2+(Math.random()<.4?1:0);for(var i=0;i<n;i++){var o=AC.createOscillator(),g=AC.createGain(),s=t+i*.55;o.type="sine";o.frequency.setValueAtTime(420,s);o.frequency.exponentialRampToValueAtTime(360,s+.3);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.035,s+.06);g.gain.linearRampToValueAtTime(0,s+.38);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+.4)}}
+function owl(f){if(!snd||!AC)return;if(!f&&((TOD!=="night"&&WX!=="fog")||isRain(WX)||WX==="snow"))return;var t=AC.currentTime+.02,n=2+(Math.random()<.4?1:0);for(var i=0;i<n;i++){var o=AC.createOscillator(),g=AC.createGain(),s=t+i*.55;o.type="sine";o.frequency.setValueAtTime(420,s);o.frequency.exponentialRampToValueAtTime(360,s+.3);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.035,s+.06);g.gain.linearRampToValueAtTime(0,s+.38);o.connect(g);g.connect(OUT);o.start(s);o.stop(s+.4)}}
 function owlLoop(){clearTimeout(oT);if(!snd)return;owl();oT=setTimeout(owlLoop,18000+Math.random()*25000)}
-function brook(){if(!snd||!AC||S.o[2]<1||season()==="winter"||WX==="storm")return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=500+Math.random()*400;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.012,t+.01);g.gain.linearRampToValueAtTime(0,t+.1);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.11)}
+function brook(){if(!snd||!AC||S.o[2]<1||season()==="winter"||WX==="storm")return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=500+Math.random()*400;o.type="sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.6,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.012,t+.01);g.gain.linearRampToValueAtTime(0,t+.1);o.connect(g);g.connect(OUT);o.start(t);o.stop(t+.11)}
 function brookLoop(){clearTimeout(brT);if(!snd)return;brook();brT=setTimeout(brookLoop,400+Math.random()*900)}
 var MM={rain:["Пахнет мокрой землёй.","Капли тихо стучат по листьям.","Хорошо, что дождь поливает сад вместо вас."],storm:["Где-то далеко прогремело. Сад держится.","Грозе не пробиться сквозь корни."],snow:["Снег глушит все звуки.","Каждая снежинка садится бесшумно."],fog:["Сад скрылся в тумане.","В тумане всё становится мягче."],leaves:["Листья падают, никуда не спеша.","Осень шуршит под ногами."],clear:["Тепло и тихо."],dawn:["Роса блестит на траве.","Утро только начинается."],day:["Солнце греет листья."],dusk:["Небо стало розовым.","В окошках зажёгся свет."],night:["Звёзды сегодня ясные.","Ночью сад дышит тише."],spring:["Пахнет весной."],summer:["Лето в самом разгаре."],autumn:["Пахнет прелой листвой."],winter:["Зимой сад отдыхает."]};
 function murmur(){var m=$("msg");if(document.hidden||m.textContent)return;var a=[].concat(MM[WX]||[],MM[TOD]||[],MM[season()]||[]);if(a.length)say(a[Math.floor(Math.random()*a.length)])}
 function murmurLoop(){setTimeout(function(){murmur();murmurLoop()},70000+Math.random()*60000)}
 
 load();ups();kinds();applyKind();
+$("vm").value=Math.round(SET.m*100);$("vn").value=Math.round(SET.n*100);$("vb").checked=!!SET.v;if(!navigator.vibrate)$("vbw").hidden=true;
+$("vm").oninput=function(){SET.m=this.value/100;if(MB&&AC)MB.gain.setTargetAtTime(SET.m,AC.currentTime,.05);saveSet()};
+$("vn").oninput=function(){SET.n=this.value/100;if(OUT&&AC)OUT.gain.setTargetAtTime(SET.n,AC.currentTime,.05);saveSet()};
+$("vb").onchange=function(){SET.v=this.checked?1:0;saveSet();if(SET.v)vib(15)};
 var away=Math.min((Date.now()-S.ts)/1000,8*3600),gain=Math.floor(away*rate()*.5),extra=away>600?Math.ceil(Math.min(away/3600,8)*10*(1+S.o[0])):0;
 gain+=extra;
 if(gain>0&&away>60){S.d+=gain;S.t+=gain}
-applyTod();setW(pickW());renderAch();fireflies();drawStage(true);upd();quiet=false;setTimeout(guest,12000);gLoop();updGift();setTimeout(star,20000);starLoop();showName();evLoop();thLoop();gustLoop();murmurLoop();
+applyTod();setW(pickW());renderAch();fireflies();drawStage(true);upd();quiet=false;setTimeout(guest,12000);gLoop();updGift();setTimeout(star,20000);starLoop();showName();evLoop();thLoop();gustLoop();murmurLoop();updUn();
 if(gain>0&&away>60)say(extra>0?"Пока вас не было, сад подрос: +"+fmt(gain)+" капель.":"Пока вас не было, сад получил "+fmt(gain)+" капель.");
 var last=Date.now();
 setInterval(function(){var n=Date.now(),dt=Math.min((n-last)/1000,8*3600);last=n;var r=rate();if(r>0){S.d+=r*dt;S.t+=r*dt}if(r>0||CL.length)upd();},250);
